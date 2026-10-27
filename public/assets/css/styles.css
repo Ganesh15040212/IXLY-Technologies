@@ -2913,3 +2913,136 @@ section.container.contact_details {
         font-size: 20px;
     }
 }
+/* Services cards on tablets (601-991px): three ~186px cards per row left the
+   desktop 22px heading too wide, splitting "E-Commerce" and overflowing
+   "Microservices"/"Development". */
+@media only screen and (min-width: 601px) and (max-width: 991px) {
+    .service_boxes .col-md-3 {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .service_boxes h3 {
+        font-size: 19px;
+    }
+}
+
+/* Domain Expertise tech stack on tablets: the heading kept a third of the row
+   (col-md-4), squeezing each list column to ~80px and cutting off names like
+   "Memcache"/"Cloudflare". Stack the heading above the lists, which the
+   centered .dlists h3 rule above already assumes. Scoped to .domainlists so
+   Contact Us (which also uses .dlists rows) keeps its side-by-side layout. */
+@media only screen and (min-width: 768px) and (max-width: 991px) {
+    .domainlists .row.col-md-12.dlists > .col-md-4,
+    .domainlists .row.col-md-12.dlists > .col-md-8 {
+        width: 100%;
+    }
+}
+
+/* Fixed-size image boxes whose width/height don't match the artwork's
+   proportions (e.g. the 305x219 Dedicated Developers illustration in a
+   180x180 box, and the case-study laptop mockups at phone sizes). The images
+   are transparent PNGs, so fitting them inside the same box removes the
+   stretching without moving anything. */
+.single_service img,
+img.img7,
+img.img8,
+img.img9,
+img.img10 {
+    object-fit: contain;
+}
+
+/* Services detail lists: justified text in narrow phone/tablet columns opened
+   wide gaps between words. The ul above is already left-aligned at this
+   breakpoint, but each li set its own text-align: justify. */
+@media only screen and (max-width: 991px) {
+    .lists li {
+        text-align: left;
+    }
+}
+
+/* Logo lists on phones: Services tech-stack logos and Home "Participation &
+   Certification" tiles stacked one per line and used a lot of vertical space.
+   Lay them out two per row; an odd last logo is centered on its own row. */
+@media only screen and (max-width: 767px) {
+    ul.list-inline.lists_img {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+        align-items: center;
+        justify-items: center;
+    }
+
+    ul.list-inline.lists_img li {
+        margin: 0;
+        max-width: 100%;
+    }
+
+    ul.list-inline.lists_img img {
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .logos ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 30px 0;
+    }
+
+    .logos li {
+        width: auto;
+        height: 80px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logos img {
+        width: 100%;
+        height: 50px;
+    }
+
+    ul.list-inline.lists_img li:last-child:nth-child(odd),
+    .logos li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Home banner on phones: the 500px-tall slide took most of the first screen.
+   Shorter image, with both slides' text centered horizontally and vertically. */
+@media only screen and (max-width: 600px) {
+    .carousel-item-next img,
+    .carousel-item-prev img,
+    .carousel-item.active img {
+        height: 300px;
+    }
+
+    .carousel-caption.d-md-block.slidetext1,
+    .carousel-caption.d-md-block.slidetext2 {
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* scale the heading with the screen so "CRAFTING MEANINGFUL" keeps clear of the edges */
+    .carousel-caption.d-md-block h3 {
+        font-size: clamp(20px, 6.2vw, 30px);
+    }
+}
+
+@media only screen and (max-width: 400px) {
+    .carousel-item-next img,
+    .carousel-item-prev img,
+    .carousel-item.active img {
+        height: 260px;
+    }
+}

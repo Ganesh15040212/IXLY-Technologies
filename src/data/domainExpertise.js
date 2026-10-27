@@ -25,7 +25,7 @@ export const domainExpertiseCards = [
   },
   {
     key: 'messaging',
-    titleLines: ['Social/UGC/ MessagingPlatforms'],
+    titleLines: ['Social/UGC/', 'Messaging Platforms'],
     images: [
       { src: '/assets/img/Messages2.gif', opac: false },
       { src: '/assets/img/Messages1.gif', opac: true },

@@ -551,7 +551,7 @@ export default function ItStaffAugmentation() {
               <div className="col-md-4">
                 <div className="service-box">
                   <h4>Mobile</h4><hr />
-                  <ul><li>Flutter</li><li>React Native</li><li>Andriod</li><li>ios</li></ul>
+                  <ul><li>Flutter</li><li>React Native</li><li>Android</li><li>iOS</li></ul>
                 </div>
                 <div className="service-box">
                   <h4>Ecommerce</h4><hr />

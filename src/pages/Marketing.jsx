@@ -82,7 +82,7 @@ export default function Marketing() {
                 <div className="banner-caption d-md-block">
                   <h1>Your Technology Partner for<br />the Future</h1>
                   <p>Tailored Digital Solution - Creating Impact.</p>
-                  <Link to="/">Lean More</Link>
+                  <Link to="/">Learn More</Link>
                 </div>
                 <Link to="/" className="site-link">www.ixlytechnologies.com</Link>
               </div>
