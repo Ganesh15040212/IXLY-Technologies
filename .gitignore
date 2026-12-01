@@ -25,3 +25,7 @@ server/node_modules
 *.njsproj
 *.sln
 *.sw?
+
+# Production secrets
+server/.env.production
+.env.production

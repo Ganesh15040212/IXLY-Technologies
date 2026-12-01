@@ -2,6 +2,7 @@ import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import express from 'express'
 import cors from 'cors'
+import { rateLimit } from 'express-rate-limit'
 import { sendContactEmails } from './mailer.js'
 
 // Load server/.env regardless of the working directory the host starts us in
@@ -16,7 +17,10 @@ const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .filter(Boolean)
 
 const app = express()
-app.set('trust proxy', true)
+// Number of reverse proxies in front of the app (Webuzo's web server = 1; add 1
+// for Cloudflare). Using `true` would let clients spoof X-Forwarded-For and
+// dodge the per-IP rate limit below.
+app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1))
 app.use(cors({ origin: allowedOrigins }))
 app.use(express.json({ limit: '20kb' }))
 
@@ -29,13 +33,44 @@ function validate({ name, email, phone, message }) {
   return errors
 }
 
+function envInt(name, fallback) {
+  const value = Number.parseInt(process.env[name], 10)
+  return Number.isFinite(value) && value > 0 ? value : fallback
+}
+
+// Each submission sends a confirmation email to an address the visitor types in,
+// so without limits the form could be used to spam arbitrary inboxes from our mailbox.
+const contactPerIpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: envInt('CONTACT_LIMIT_PER_IP', 5),
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { errors: ['Too many submissions. Please try again in a few minutes.'] },
+})
+
+// Global cap across all IPs, to bound distributed abuse (many IPs, few requests each).
+const contactGlobalLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: envInt('CONTACT_LIMIT_PER_HOUR', 50),
+  keyGenerator: () => 'global',
+  // Only count requests that actually sent mail, so junk/invalid posts can't use up the budget.
+  skipFailedRequests: true,
+  standardHeaders: false,
+  legacyHeaders: false,
+  message: { errors: ['We are receiving a high volume of messages. Please try again later or email us directly.'] },
+  handler: (req, res, next, options) => {
+    console.warn('Contact form global rate limit reached')
+    res.status(options.statusCode).json(options.message)
+  },
+})
+
 const api = express.Router()
 
 api.get('/health', (req, res) => {
   res.json({ ok: true })
 })
 
-api.post('/contact', async (req, res) => {
+api.post('/contact', contactPerIpLimiter, contactGlobalLimiter, async (req, res) => {
   const { name = '', email = '', phone = '', company = '', message = '' } = req.body || {}
   const errors = validate({ name, email, phone, message })
   if (errors.length) {

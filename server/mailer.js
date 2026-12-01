@@ -1,4 +1,5 @@
 import { sendMail } from './smtpClient.js'
+import { sendGraphMail } from './graphClient.js'
 
 function smtpConfig() {
   return {
@@ -8,6 +9,29 @@ function smtpConfig() {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   }
+}
+
+function graphConfig() {
+  return {
+    tenantId: process.env.MS_TENANT_ID,
+    clientId: process.env.MS_CLIENT_ID,
+    clientSecret: process.env.MS_CLIENT_SECRET,
+    senderUser: process.env.MS_SENDER_EMAIL || process.env.MAIL_FROM || process.env.TO_EMAIL,
+  }
+}
+
+function useGraphTransport() {
+  const provider = (process.env.MAIL_PROVIDER || '').trim().toLowerCase()
+  if (provider === 'graph') return true
+  if (provider === 'smtp') return false
+  return Boolean(process.env.MS_TENANT_ID && process.env.MS_CLIENT_ID && process.env.MS_CLIENT_SECRET)
+}
+
+async function dispatchMail(mailOptions) {
+  if (useGraphTransport()) {
+    return sendGraphMail({ ...graphConfig(), ...mailOptions })
+  }
+  return sendMail({ ...smtpConfig(), ...mailOptions })
 }
 
 function escapeHtml(value) {
@@ -66,8 +90,7 @@ export async function sendContactEmails({ name, email, phone, company, message }
   `)
 
   const from = process.env.MAIL_FROM
-  const config = smtpConfig()
 
-  await sendMail({ ...config, from, to: toEmail, replyTo: email, subject: 'New Contact Form Submission', html: adminHtml })
-  await sendMail({ ...config, from, to: email, subject: 'Thank You for Contacting Us!', html: userHtml })
+  await dispatchMail({ from, to: toEmail, replyTo: email, subject: 'New Contact Form Submission', html: adminHtml })
+  await dispatchMail({ from, to: email, subject: 'Thank You for Contacting Us!', html: userHtml })
 }
