@@ -188,7 +188,7 @@ h4  {
     position: absolute;
     inset: 0;
 
-    background: url("../images/black-bg.jpg") center/cover no-repeat;
+    background: url("../images/black-bg.webp") center/cover no-repeat;
 
     opacity: 0.2; /* Adjust: 0.2 - 1 */
     z-index: 0;
@@ -199,7 +199,7 @@ h4  {
     position: absolute;
     inset: 0;
 
-    background: url("../images/bg-line.png") center/cover no-repeat;
+    background: url("../images/bg-line.webp") center/cover no-repeat;
     z-index: -1;
     opacity: 0.2;
 }
@@ -302,7 +302,7 @@ h4  {
 /************* trust us scroller css ends  here *************/
 /*Are you facing css starts here*/
 /* .issues-bg{
-    background-image:url("../images/black-bg.jpg");
+    background-image:url("../images/black-bg.webp");
     background-position: center center;
     background-repeat:no-repeat;
     background-size:cover;
@@ -328,7 +328,7 @@ h4  {
     position: absolute;
     inset: 0;
 
-    background: url("../images/black-bg.jpg") center/cover no-repeat;
+    background: url("../images/black-bg.webp") center/cover no-repeat;
 
     opacity: 0.4; /* Adjust: 0.2 - 1 */
     z-index: -1;
@@ -340,7 +340,7 @@ h4  {
     position: absolute;
     inset: 0;
 
-    /* background: url("../images/bg-line.png") center/cover no-repeat; */
+    /* background: url("../images/bg-line.webp") center/cover no-repeat; */
     z-index: 1;
     opacity: 0.2;
 }
@@ -399,7 +399,7 @@ ul.mobile-issues-txt{
 ul.mobile-issues-txt li{
     font-size: 16px;
     color:#fffafb;
-        background:url("../images/bg-line.png") #2b2a2bd9;
+        background:url("../images/bg-line.webp") #2b2a2bd9;
     background-size: cover;
     list-style: none;
     padding: 15px 15px;
@@ -427,7 +427,7 @@ ul.mobile-issues-txt li:hover{
     margin:50px auto;
 }
 .black-bg{
-    background:url(../images/bg-line.png) #000;
+    background:url(../images/bg-line.webp) #000;
     border-bottom: 2px #aca9a9  solid;
      border-left: 2px #aca9a9  solid;
       border-right: 2px #aca9a9  solid;
@@ -540,7 +540,7 @@ ul.mobile-issues-txt li:hover{
 /************* services css starts here *************/
 .services-bg{
     position: relative;
-    background: url("../images/black-bg.jpg") center center / cover no-repeat;
+    background: url("../images/black-bg.webp") center center / cover no-repeat;
     overflow: hidden;
     padding-top:50px;
     padding-bottom: 50px;
@@ -653,7 +653,7 @@ ul.mobile-issues-txt li:hover{
     font-weight: 500;
     color:#fff;
     text-align:center;
-    background:url("../images/bg-line.png") #333;
+    background:url("../images/bg-line.webp") #333;
     background-size: cover;
     border-top:1px #f4f4f4a8 solid;
     position: absolute;
@@ -694,7 +694,7 @@ ul.mobile-issues-txt li:hover{
     position: absolute;
     inset: 0;
 
-    background: url("../images/black-bg.jpg")  no-repeat;
+    background: url("../images/black-bg.webp")  no-repeat;
 
     opacity: 0.2; /* Adjust: 0.2 - 1 */
     z-index: -2;
@@ -705,7 +705,7 @@ ul.mobile-issues-txt li:hover{
     position: absolute;
     inset: 0;
 
-    background: url("../images/bg-line.png") ;
+    background: url("../images/bg-line.webp") ;
     z-index: -1;
     opacity: 0.2;
 }
@@ -765,7 +765,7 @@ ul.mobile-issues-txt li:hover{
     /* position:fixed; */
     inset:0;
 
-    background:url("../images/black-bg.jpg") center/cover no-repeat;
+    background:url("../images/black-bg.webp") center/cover no-repeat;
 
     opacity:0.5;      /* Change this value (0-1) */
 
@@ -778,7 +778,7 @@ ul.mobile-issues-txt li:hover{
     position:absolute;
     inset:0;
 
-    background:url("../images/bg-line.png") center;
+    background:url("../images/bg-line.webp") center;
     background-size: 600px 600px;
     opacity:.15;
 
@@ -1343,7 +1343,7 @@ ul.mobile-issues-txt {
     ul.mobile-issues-txt li {
     font-size: 14px;
     color: #fffafb;
-    background:url("../images/bg-line.png") #2b2a2bd9;
+    background:url("../images/bg-line.webp") #2b2a2bd9;
     background-size: contain;
     list-style: none;
     padding: 15px;

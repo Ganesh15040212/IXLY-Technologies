@@ -37,8 +37,8 @@ export default function CaseStudy() {
           <div className="proli">
             <Link to="/isha-woocommerce">
               <div className="images">
-                <img className="img7" src="/assets/img/sample.png" alt="" loading="lazy" />
-                <img className="img8" src="/assets/img/isha1.png" alt="" loading="lazy" />
+                <img className="img7" src="/assets/img/sample.webp" alt="" loading="lazy" />
+                <img className="img8" src="/assets/img/isha1.webp" alt="" loading="lazy" />
               </div>
               <div className="prodet">
                 <h5>Isha Life</h5>
@@ -53,8 +53,8 @@ export default function CaseStudy() {
                 <p>Adobe Magento</p>
               </div>
               <div className="images1">
-                <img className="img9" src="/assets/img/awnopy2.png" alt="" loading="lazy" />
-                <img className="img10" src="/assets/img/awnopy1.png" alt="" loading="lazy" />
+                <img className="img9" src="/assets/img/awnopy2.webp" alt="" loading="lazy" />
+                <img className="img10" src="/assets/img/awnopy1.webp" alt="" loading="lazy" />
               </div>
             </Link>
           </div>

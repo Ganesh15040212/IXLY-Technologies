@@ -45,7 +45,7 @@ export default function Home() {
           <div id="carouselExampleIndicators" className="carousel slide">
             <div className="carousel-inner">
               <div className="carousel-item active">
-                <img src="/assets/img/Banner1.png" className="d-block w-100" alt="Slide 1" />
+                <img src="/assets/img/Banner1.webp" className="d-block w-100" alt="Slide 1" />
                 <div className="carousel-caption d-md-block slidetext1">
                   <h3>Crafting meaningful <br /> Digital Experience</h3>
                   <p>Tailored Digital Solution - Creating Impact.</p>
@@ -53,7 +53,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="carousel-item">
-                <img src="/assets/img/Banner2.png" className="d-block w-100" alt="Slide 2" />
+                <img src="/assets/img/Banner2.webp" className="d-block w-100" alt="Slide 2" />
                 <div className="carousel-caption d-md-block slidetext2">
                   <h5>Services</h5>
                   <h3>Digital <br /> Transformation</h3>
@@ -152,7 +152,7 @@ export default function Home() {
                 <a href="#">Learn More</a>
               </div>
               <div className="col-md-6 zin posrel text-end">
-                <img className="img4" src="/assets/img/about-company-banner.png" alt="" loading="lazy" />
+                <img className="img4" src="/assets/img/about-company-banner.webp" alt="" loading="lazy" />
               </div>
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function Home() {
               <li><img src="/assets/img/magento-1-logo-png-transparent.png" alt="Magento" loading="lazy" /></li>
               <li><img src="/assets/img/Internet2-0_Logo_MASTER_POS_HR.png" alt="Internet" loading="lazy" /></li>
               <li><img src="/assets/img/cert-certification-badge.png" alt="" loading="lazy" /></li>
-              <li><img src="/assets/img/GITEX_GLOBAL_LOGO_2023_1.png" alt="Gitex" loading="lazy" /></li>
+              <li><img src="/assets/img/GITEX_GLOBAL_LOGO_2023_1.webp" alt="Gitex" loading="lazy" /></li>
               <li><img src="/assets/img/Nasscom-logo-svg.svg.png" alt="Nasscom" loading="lazy" /></li>
             </ul>
           </div>

@@ -556,7 +556,7 @@ export default function Marketing() {
                         <div className="trusted-img swiper-slide"><a href="https://probots.co.in/" target="_blank" rel="noreferrer"><img src="/assets/img/Probotlogo.webp" alt="IXLY" width="auto" height="auto" /></a></div>
                         <div className="trusted-img swiper-slide"><a href="https://www.gokahraba.com/" target="_blank" rel="noreferrer"><img src="/assets/img/gokahraba.png" alt="IXLY" width="auto" height="auto" /></a></div>
                         <div className="trusted-img swiper-slide"><a href="https://essentialoilbulk.com/" target="_blank" rel="noreferrer"><img src="/assets/img/essentialoilbulk.jpg" alt="IXLY" width="auto" height="auto" /></a></div>
-                        <div className="trusted-img swiper-slide"><a href="https://laureolaindustries.com/" target="_blank" rel="noreferrer"><img src="/assets/img/laureolaindustries.jpg" alt="IXLY" width="auto" height="auto" /></a></div>
+                        <div className="trusted-img swiper-slide"><a href="https://laureolaindustries.com/" target="_blank" rel="noreferrer"><img src="/assets/img/laureolaindustries.webp" alt="IXLY" width="auto" height="auto" /></a></div>
                       </div>
                     </div>
                   </div>

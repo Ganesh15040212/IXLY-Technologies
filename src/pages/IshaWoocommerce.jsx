@@ -12,9 +12,9 @@ export default function IshaWoocommerce() {
               <a href="#">View Website</a>
             </div>
             <div className="col-md-7" style={{ position: 'relative' }}>
-              <img className="img15" src="/assets/img/case-study-device-frame.png" alt="" />
+              <img className="img15" src="/assets/img/case-study-device-frame.webp" alt="" />
               <div className="wrapper">
-                <img className="img16" src="/assets/img/isha-laptop-preview.png" alt="" />
+                <img className="img16" src="/assets/img/isha-laptop-preview.webp" alt="" />
               </div>
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function IshaWoocommerce() {
             </div>
           </div>
         </section>
-        <section className="prepare_bg" style={{ margin: 0, background: 'linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.82)), url(/assets/img/bg-cta-banner.png)', backgroundSize: 'cover', backgroundPosition: 'center', paddingTop: '60px', paddingBottom: '60px' }}>
+        <section className="prepare_bg" style={{ margin: 0, background: 'linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.82)), url(/assets/img/bg-cta-banner.webp)', backgroundSize: 'cover', backgroundPosition: 'center', paddingTop: '60px', paddingBottom: '60px' }}>
           <div className="container">
             <div className="row col-md-12">
               <div className="col-md-9 zin">

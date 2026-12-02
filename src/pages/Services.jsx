@@ -36,7 +36,7 @@ export default function Services() {
                 </ul>
                 <ul className="list-inline lists_img">
                   <li><img src="/assets/img/tech-magento-icon.png" alt="" loading="lazy" /></li>
-                  <li><img src="/assets/img/tech-shopify-icon.png" alt="" loading="lazy" /></li>
+                  <li><img src="/assets/img/tech-shopify-icon.webp" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-woocommerce-icon.png" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-b2b-ecommerce.png" style={{ height: '50px' }} alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-mobile-app.png" alt="" loading="lazy" /></li>
@@ -58,7 +58,7 @@ export default function Services() {
                 <ul className="list-inline lists_img">
                   <li><img src="/assets/img/azure.png" alt="Azure" loading="lazy" /></li>
                   <li><img src="/assets/img/google.png" alt="Google" loading="lazy" /></li>
-                  <li><img src="/assets/img/dev.png" alt="Dev" loading="lazy" /></li>
+                  <li><img src="/assets/img/dev.webp" alt="Dev" loading="lazy" /></li>
                 </ul>
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function Services() {
                 <ul className="list-inline lists_img">
                   <li><img src="/assets/img/tech-custom-ai.png" style={{ height: '32px' }} alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-microservices-1.png" style={{ height: '59px' }} alt="" loading="lazy" /></li>
-                  <li><img src="/assets/img/tech-microservices-2.png" style={{ height: '59px' }} alt="" loading="lazy" /></li>
+                  <li><img src="/assets/img/tech-microservices-2.webp" style={{ height: '59px' }} alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-microservices-3.png" style={{ height: '32px' }} alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-microservices-4.png" alt="" loading="lazy" /></li>
                 </ul>
@@ -133,11 +133,11 @@ export default function Services() {
                 </ul>
                 <ul className="list-inline lists_img">
                   <li><img src="/assets/img/tech-mobile-app.png" style={{ height: '32px' }} alt="" loading="lazy" /></li>
-                  <li><img src="/assets/img/tech-team-react.png" alt="" loading="lazy" /></li>
+                  <li><img src="/assets/img/tech-team-react.webp" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-team-dotnet.png" alt="" loading="lazy" /></li>
-                  <li><img src="/assets/img/tech-team-java.png" style={{ height: '59px' }} alt="" loading="lazy" /></li>
+                  <li><img src="/assets/img/tech-team-java.webp" style={{ height: '59px' }} alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-microservices-3.png" alt="" loading="lazy" /></li>
-                  <li><img src="/assets/img/tech-team-python.png" alt="" loading="lazy" /></li>
+                  <li><img src="/assets/img/tech-team-python.webp" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-ai-strategy.png" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-team-devops.png" alt="" loading="lazy" /></li>
                   <li><img src="/assets/img/tech-team-devops.png" alt="" loading="lazy" /></li>

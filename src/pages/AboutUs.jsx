@@ -16,7 +16,7 @@ export default function AboutUs() {
                 <p>IXLY Technologies is a quality online marketing and application development company having our base in Coimbatore, Tamil Nadu, India. Our company is always a pioneer in adapting technologies and providing innovative solutions. Our company core activities include Website Design and Development, Software Design and Development, Mobile Application Design and Development, Search Engine Optimization, Responsive Web Design, and Web Hosting Service. We have satisfied customers all over the work across industries. Our motive is always to focus on client satisfaction. Our deep domain expertise provides our clients top-notch service timely manner.</p>
               </div>
               <div className="col-md-6 zin posrel text-end">
-                <img className="img4" src="/assets/img/about-company-banner.png" alt="" loading="lazy" />
+                <img className="img4" src="/assets/img/about-company-banner.webp" alt="" loading="lazy" />
               </div>
             </div>
           </div>

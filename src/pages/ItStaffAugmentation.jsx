@@ -410,7 +410,7 @@ export default function ItStaffAugmentation() {
           </div>
           <div id="issues-img" className="green-bg text-center">
             <div>
-              <img width="220" style={{ marginTop: '-50px' }} src="/images/confusion.png" alt="" />
+              <img width="220" style={{ marginTop: '-50px' }} src="/images/confusion.webp" alt="" />
             </div>
             <div className="black-bg">
               <h2>Are you facing?</h2>
@@ -431,7 +431,7 @@ export default function ItStaffAugmentation() {
               <div className="col-lg-5">
                 <div className="green-bg text-center">
                   <div>
-                    <img width="220" style={{ marginTop: '-50px' }} src="/images/confusion.png" alt="" />
+                    <img width="220" style={{ marginTop: '-50px' }} src="/images/confusion.webp" alt="" />
                   </div>
                   <div className="black-bg">
                     <h2>Are you facing?</h2>
