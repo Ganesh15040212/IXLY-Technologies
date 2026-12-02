@@ -1,3 +1,4 @@
+import { existsSync } from 'fs'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import express from 'express'
@@ -5,9 +6,12 @@ import cors from 'cors'
 import { rateLimit } from 'express-rate-limit'
 import { handleContactSubmission } from './contactHandler.js'
 
-// Load server/.env regardless of the working directory the host starts us in
-// (Webuzo's app manager doesn't guarantee cwd is this folder).
-dotenv.config({ path: fileURLToPath(new URL('./.env', import.meta.url)) })
+// Env file: server/.env when present (Webuzo, where server/ is deployed on its
+// own), otherwise the project's single root .env (local development).
+// Paths are resolved from this file, since Webuzo doesn't guarantee the cwd.
+const serverEnv = fileURLToPath(new URL('./.env', import.meta.url))
+const rootEnv = fileURLToPath(new URL('../.env', import.meta.url))
+dotenv.config({ path: existsSync(serverEnv) ? serverEnv : rootEnv })
 
 // CORS_ORIGIN may list several origins, e.g. "https://example.com,https://www.example.com".
 // Only needed when the frontend calls the API cross-origin (VITE_API_BASE_URL set).

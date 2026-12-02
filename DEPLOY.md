@@ -77,7 +77,7 @@ With `NODE_ENV=production` and no `TURNSTILE_SECRET_KEY`, the API **refuses ever
 The API needs **Node 18+** on the server (it uses Node's built-in `fetch`).
 
 1. Upload the `server/` folder (without `node_modules/` and without your local `.env`) to a folder outside the document root, e.g. `/home/<user>/ixly-server`.
-2. Upload `server/.env.production` into that folder **renamed to `.env`**. `index.js` only reads `.env`. Then lock it down over SSH: `chmod 600 .env`. It holds the Microsoft 365 OAuth secret, so never commit it; it is gitignored. If you don't have `.env.production`, create `.env` from `server/.env.example` instead.
+2. Upload `server/.env.production` into that folder **renamed to `.env`**. `index.js` only reads `.env`. Then lock it down over SSH: `chmod 600 .env`. It holds the Microsoft 365 OAuth secret, so never commit it; it is gitignored. If you don't have `.env.production`, create it from the "Contact API" section of the root `.env.example`.
 3. In Webuzo: **Application Manager → Add Application**
    - Type: **Node.js**
    - Domain: your domain

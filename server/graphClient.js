@@ -79,7 +79,7 @@ export async function sendGraphMail({
 }) {
   if (!tenantId || !clientId || !clientSecret) {
     throw new Error(
-      'Microsoft Graph OAuth 2.0 is not configured. Set MS_TENANT_ID, MS_CLIENT_ID, and MS_CLIENT_SECRET in server/.env.'
+      'Microsoft Graph OAuth 2.0 is not configured. Set MS_TENANT_ID, MS_CLIENT_ID, and MS_CLIENT_SECRET in the .env file.'
     )
   }
 
@@ -88,7 +88,7 @@ export async function sendGraphMail({
   const replyToAddress = replyTo ? extractEmailAddress(replyTo) : ''
 
   if (!mailbox) {
-    throw new Error('Missing sender mailbox. Set MS_SENDER_EMAIL or MAIL_FROM in server/.env.')
+    throw new Error('Missing sender mailbox. Set MS_SENDER_EMAIL or MAIL_FROM in the .env file.')
   }
 
   const accessToken = await getAccessToken({ tenantId, clientId, clientSecret })
