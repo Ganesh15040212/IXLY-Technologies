@@ -1,14 +1,19 @@
-import { useEffect, useState, Fragment } from 'react'
+import { useEffect, useRef, useState, Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import BottomTabBar from '../components/BottomTabBar'
+import Turnstile from '../components/Turnstile'
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile'
+import { submitContactForm } from '../lib/contactApi'
 
 export default function ItStaffAugmentation() {
   const [hireFormData, setHireFormData] = useState({ name: '', email: '', phone: '', requirement: '' })
   const [hireErrors, setHireErrors] = useState([])
   const [hireStatus, setHireStatus] = useState(null) // 'success' | 'error' | null
   const [hireLoading, setHireLoading] = useState(false)
+  const [hireCaptchaToken, setHireCaptchaToken] = useState('')
+  const hireCaptchaRef = useRef(null)
 
   const handleHireChange = (e) => {
     setHireFormData({ ...hireFormData, [e.target.name]: e.target.value })
@@ -20,6 +25,7 @@ export default function ItStaffAugmentation() {
     if (!hireFormData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(hireFormData.email)) errs.push('Valid email is required.')
     if (!hireFormData.phone.trim() || !/^[0-9]{10,15}$/.test(hireFormData.phone)) errs.push('Valid phone number is required.')
     if (!hireFormData.requirement.trim()) errs.push('Requirement is required.')
+    if (TURNSTILE_SITE_KEY && !hireCaptchaToken) errs.push('Please complete the captcha check.')
     return errs
   }
 
@@ -34,32 +40,23 @@ export default function ItStaffAugmentation() {
     setHireErrors([])
     setHireLoading(true)
 
-    const apiBase = import.meta.env.VITE_API_BASE_URL || ''
-
-    try {
-      const response = await fetch(`${apiBase}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: hireFormData.name,
-          email: hireFormData.email,
-          phone: hireFormData.phone,
-          company: '',
-          message: hireFormData.requirement,
-        }),
-      })
-      const data = await response.json()
-      if (response.ok) {
-        setHireStatus('success')
-        setHireFormData({ name: '', email: '', phone: '', requirement: '' })
-      } else {
-        setHireErrors(data.errors || ['Failed to send your request. Please try again.'])
-        setHireStatus('error')
-      }
-    } catch {
-      setHireErrors(['Failed to send your request. Please check your network and try again.'])
+    const result = await submitContactForm({
+      name: hireFormData.name,
+      email: hireFormData.email,
+      phone: hireFormData.phone,
+      company: '',
+      message: hireFormData.requirement,
+      captchaToken: hireCaptchaToken,
+    })
+    if (result.ok) {
+      setHireStatus('success')
+      setHireFormData({ name: '', email: '', phone: '', requirement: '' })
+    } else {
+      setHireErrors(result.errors)
       setHireStatus('error')
     }
+    // Captcha tokens are single-use: get a fresh one for the next submission.
+    hireCaptchaRef.current?.reset()
     setHireLoading(false)
   }
 
@@ -754,6 +751,7 @@ export default function ItStaffAugmentation() {
                     <label htmlFor="hire-requirement">Requirement</label>
                     <textarea className="form-control" rows="5" id="hire-requirement" name="requirement" placeholder="Enter Requirement" value={hireFormData.requirement} onChange={handleHireChange}></textarea>
                   </div>
+                  <Turnstile ref={hireCaptchaRef} onToken={setHireCaptchaToken} />
                 </div>
                 <div className="modal-footer">
                   <div className="d-grid">

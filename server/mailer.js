@@ -20,7 +20,7 @@ function graphConfig() {
   }
 }
 
-function useGraphTransport() {
+function shouldUseGraph() {
   const provider = (process.env.MAIL_PROVIDER || '').trim().toLowerCase()
   if (provider === 'graph') return true
   if (provider === 'smtp') return false
@@ -28,7 +28,7 @@ function useGraphTransport() {
 }
 
 async function dispatchMail(mailOptions) {
-  if (useGraphTransport()) {
+  if (shouldUseGraph()) {
     return sendGraphMail({ ...graphConfig(), ...mailOptions })
   }
   return sendMail({ ...smtpConfig(), ...mailOptions })

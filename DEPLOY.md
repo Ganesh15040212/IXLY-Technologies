@@ -20,6 +20,7 @@ npm run build
 
 - `VITE_API_BASE_URL` — leave **empty** if the API is served at `/api` on the same domain (recommended). Only set it (e.g. `https://api.yourdomain.com`) if you host the API on a separate subdomain.
 - `VITE_CLOUDINARY_CLOUD_NAME` — set it so testimonial videos stream from Cloudinary instead of the server.
+- `VITE_TURNSTILE_SITE_KEY` — the Turnstile captcha site key (see "Captcha" below). If it's missing, the forms show no captcha and the production API rejects every submission.
 
 ## 2. Upload the frontend
 
@@ -59,6 +60,18 @@ Every submission also emails the address the visitor typed in, so `/api/contact`
 
 Limits are kept in memory, so they reset when the app restarts.
 
+### Captcha: Cloudflare Turnstile (one-time setup)
+
+Both forms (Contact Us and Hire Developers) show a Cloudflare Turnstile check, and the API verifies it before sending any email. A Cloudflare account is free, and the site does **not** need to use Cloudflare DNS.
+
+1. Cloudflare dashboard → **Turnstile → Add widget**. Widget mode: **Managed**.
+2. Hostnames: `ixlytechnologies.com`, `www.ixlytechnologies.com`, plus your `*.vercel.app` domain if you test there.
+3. Copy the two keys:
+   - **Site key** goes in `VITE_TURNSTILE_SITE_KEY`. It's public and baked into the frontend build.
+   - **Secret key** goes in `TURNSTILE_SECRET_KEY`, used by the API only. Never give it a `VITE_` prefix.
+
+With `NODE_ENV=production` and no `TURNSTILE_SECRET_KEY`, the API **refuses every submission** and logs `TURNSTILE_SECRET_KEY is not set`. That way, a missing key can't silently leave the form open to bots. In local dev, leave both keys empty: the captcha is hidden and the check is skipped. To try the widget locally, use Cloudflare's test keys: site `1x00000000000000000000AA`, secret `1x0000000000000000000000000000000AA`.
+
 ### Deploy steps
 
 The API needs **Node 18+** on the server (it uses Node's built-in `fetch`).
@@ -88,7 +101,32 @@ The API answers on both `/api/contact` and `/contact`, so it works whether or no
   - `sendMail failed (404)`: `MS_SENDER_EMAIL` isn't a mailbox in the tenant.
   - `timed out after 10s`: the server can't reach `login.microsoftonline.com` or `graph.microsoft.com`; check its outbound firewall.
 
+  - `Captcha rejected`: a bot was blocked, or the visitor's token expired. This is normal in small numbers.
+  - `TURNSTILE_SECRET_KEY is not set` / `is invalid`: fix the key in `.env` and restart.
+
 ## Updating later
 
 - Frontend change: `npm run build`, then re-upload `dist/` contents.
 - API change: upload the changed `server/` files and restart the app in Application Manager.
+
+## Hosting on Vercel
+
+On Vercel, the contact API runs as a serverless function, [api/contact.js](api/contact.js), using the same code as the Express app. `server/index.js` isn't used there. [vercel.json](vercel.json) sends every route except `/api/*` to `index.html`.
+
+In **Vercel → Project → Settings → Environment Variables** (Production, and Preview if you test there), add:
+
+| Variable | Value |
+|---|---|
+| `VITE_TURNSTILE_SITE_KEY` | Turnstile site key (used at build time) |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret key |
+| `MAIL_PROVIDER` | `graph` |
+| `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` | from the Entra app registration |
+| `MS_SENDER_EMAIL` | `cst@ixly.in` |
+| `TO_EMAIL` | `cst@ixly.in` |
+
+Leave `VITE_API_BASE_URL` unset. `VITE_*` values are read at build time, so **redeploy** after changing them.
+
+Notes:
+
+- The per-IP and hourly rate limits only exist in the Express app. On Vercel, the captcha is what stops bots.
+- To debug, open Vercel → Project → **Logs** and filter by `/api/contact`. The messages are the same as in "Check it works" above.

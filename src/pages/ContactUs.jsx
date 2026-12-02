@@ -1,11 +1,16 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Layout from '../components/Layout'
+import Turnstile from '../components/Turnstile'
+import { TURNSTILE_SITE_KEY } from '../lib/turnstile'
+import { submitContactForm } from '../lib/contactApi'
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', company: '', message: '' })
   const [status, setStatus] = useState(null) // 'success' | 'error' | null
   const [errors, setErrors] = useState([])
   const [loading, setLoading] = useState(false)
+  const [captchaToken, setCaptchaToken] = useState('')
+  const captchaRef = useRef(null)
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
@@ -17,36 +22,27 @@ export default function ContactUs() {
     if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) errs.push('Valid email is required.')
     if (!formData.phone.trim() || !/^[0-9]{10,15}$/.test(formData.phone)) errs.push('Valid phone number is required.')
     if (!formData.message.trim()) errs.push('Message is required.')
+    if (TURNSTILE_SITE_KEY && !captchaToken) errs.push('Please complete the captcha check.')
     return errs
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const errs = validate()
-    if (errs.length > 0) { setErrors(errs); return }
+    if (errs.length > 0) { setErrors(errs); setStatus(null); return }
     setErrors([])
     setLoading(true)
 
-    const apiBase = import.meta.env.VITE_API_BASE_URL || ''
-
-    try {
-      const response = await fetch(`${apiBase}/api/contact`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-      const data = await response.json()
-      if (response.ok) {
-        setStatus('success')
-        setFormData({ name: '', email: '', phone: '', company: '', message: '' })
-      } else {
-        setErrors(data.errors || ['Failed to send message. Please try again.'])
-        setStatus('error')
-      }
-    } catch {
-      setErrors(['Failed to send message. Please check your network and try again.'])
+    const result = await submitContactForm({ ...formData, captchaToken })
+    if (result.ok) {
+      setStatus('success')
+      setFormData({ name: '', email: '', phone: '', company: '', message: '' })
+    } else {
+      setErrors(result.errors)
       setStatus('error')
     }
+    // Captcha tokens are single-use: get a fresh one for the next submission.
+    captchaRef.current?.reset()
     setLoading(false)
   }
 
@@ -93,6 +89,11 @@ export default function ContactUs() {
                 <div className="col">
                   <label htmlFor="message">Message *</label>
                   <textarea className="form-control" placeholder="Your message" name="message" id="message" value={formData.message} onChange={handleChange}></textarea>
+                </div>
+              </div>
+              <div className="row">
+                <div className="col">
+                  <Turnstile ref={captchaRef} onToken={setCaptchaToken} />
                 </div>
               </div>
               <div className="row">
