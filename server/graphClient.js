@@ -120,6 +120,12 @@ export async function sendGraphMail({
   }, 'Microsoft Graph sendMail')
 
   if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      // Permissions are baked into the token when it's issued. Drop the cached
+      // one so a fix in Entra (admin consent, new secret) applies on the next
+      // request instead of after the token expires (~1 hour).
+      TOKEN_CACHE.delete(`${tenantId}:${clientId}`)
+    }
     const errText = await response.text().catch(() => response.statusText)
     throw new Error(`Microsoft Graph sendMail failed (${response.status}): ${errText}`)
   }
