@@ -1,7 +1,9 @@
 import { existsSync } from 'fs'
+import { extname } from 'path'
 import { fileURLToPath } from 'url'
 import dotenv from 'dotenv'
 import express from 'express'
+import compression from 'compression'
 import cors from 'cors'
 import { rateLimit } from 'express-rate-limit'
 import { handleContactSubmission } from './contactHandler.js'
@@ -25,6 +27,7 @@ const app = express()
 // for Cloudflare). Using `true` would let clients spoof X-Forwarded-For and
 // dodge the per-IP rate limit below.
 app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS ?? 1))
+app.use(compression())
 app.use(cors({ origin: allowedOrigins }))
 app.use(express.json({ limit: '20kb' }))
 
@@ -70,10 +73,39 @@ api.post('/contact', contactPerIpLimiter, contactGlobalLimiter, async (req, res)
   res.status(status).json(body)
 })
 
-// Mounted twice so it works whether the reverse proxy forwards "/api/contact"
-// as-is or strips the "/api" base path and forwards "/contact".
 app.use('/api', api)
-app.use('/', api)
+
+// Single-app hosting (e.g. Hostinger Node.js apps): when the built website is
+// next to the server, serve it too, so pages and /api share one domain.
+// On cPanel/Webuzo only server/ is uploaded, so this is skipped there.
+const distDir = fileURLToPath(new URL('../dist', import.meta.url))
+const servesWebsite = existsSync(`${distDir}/index.html`)
+
+if (servesWebsite) {
+  app.use(express.static(distDir, {
+    index: false,
+    maxAge: '7d',
+    setHeaders(res, filePath) {
+      // Vite's hashed bundles never change; everything else may, after a redeploy.
+      if (/[\\/]assets[\\/][^\\/]+-[\w-]{8}\.(js|css)$/.test(filePath)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      }
+    },
+  }))
+  // Client-side routes (/about-us, /contact-us, ...) get the app shell. A missing
+  // file (has an extension) gets a real 404 instead of HTML.
+  app.get('*', (req, res, next) => {
+    if (extname(req.path)) return next()
+    res.setHeader('Cache-Control', 'no-cache')
+    res.sendFile(`${distDir}/index.html`)
+  })
+} else {
+  // API-only hosting: also answer without the /api prefix, in case the
+  // reverse proxy strips the base path before forwarding.
+  app.use('/', api)
+}
 
 const port = process.env.PORT || 4000
-app.listen(port, () => console.log(`Contact API listening on port ${port}`))
+app.listen(port, () => {
+  console.log(`Listening on port ${port}${servesWebsite ? ' (website + /api)' : ' (API only)'}`)
+})

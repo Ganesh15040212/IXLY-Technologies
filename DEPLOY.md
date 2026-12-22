@@ -130,3 +130,33 @@ Notes:
 
 - The per-IP and hourly rate limits only exist in the Express app. On Vercel, the captcha is what stops bots.
 - To debug, open Vercel → Project → **Logs** and filter by `/api/contact`. The messages are the same as in "Check it works" above.
+
+## Hosting on Hostinger (Business / Cloud plan, Node.js app)
+
+On Hostinger the whole site runs as **one Node.js app**: `npm run build` creates `dist/`, and `npm start` (`server/index.js`) serves both the pages and `/api`. Because the pages and the API share one domain, this works the same on the temporary `*.hostingersite.com` domain and on the real domain later.
+
+1. hPanel → **Websites → Add website → Node.js Apps**. Choose **Import Git repository** (connect GitHub and pick this repo, branch `main`) or upload a zip of the project **without** `node_modules`, `dist` and any `.env` file.
+2. Build settings:
+   - Node.js version: **20 or newer** (Vite 8 needs 20.19+)
+   - Build command: `npm run build`
+   - Start command / entry file: `npm start` (or `server/index.js`)
+3. **Environment variables**: add these in the app's settings. Hostinger provides `PORT` itself.
+
+   | Variable | Value |
+   |---|---|
+   | `NODE_ENV` | `production` |
+   | `MAIL_PROVIDER` | `graph` |
+   | `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` | from the Entra app |
+   | `MS_SENDER_EMAIL`, `TO_EMAIL` | `cst@ixly.in` |
+   | `TURNSTILE_SECRET_KEY` | Turnstile secret key |
+   | `VITE_TURNSTILE_SITE_KEY` | Turnstile site key (used during the build) |
+   | `VITE_CLOUDINARY_CLOUD_NAME` | `asstryvr` |
+
+   Leave `VITE_API_BASE_URL` **unset**. The form then calls `/api` on whatever domain the site is on.
+4. **Cloudflare → Turnstile → your widget → Hostnames**: add the temporary domain (e.g. `abc123.hostingersite.com`). Otherwise the captcha shows "invalid domain" and the form can't be sent.
+5. Deploy, then check:
+   - `https://<temporary-domain>/api/health` returns `{"ok":true}`
+   - refreshing `https://<temporary-domain>/contact-us` loads the page
+   - submitting the contact form delivers both emails
+
+If the captcha doesn't appear on the deployed site, the `VITE_*` variables weren't available during the build: confirm they are set, then redeploy.
