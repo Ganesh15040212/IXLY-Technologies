@@ -17,10 +17,10 @@
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^4.22.3",
-    "express-rate-limit": "^7.5.1",
+    "express-rate-limit": "^8.7.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.8",
     "swiper": "^14.1.0",
     "vite": "^8.4.5"
   },
